@@ -22,7 +22,6 @@ function BallManagement.newBall()
 	clone.Position = dodgeball.Position
 	clone.BrickColor = BrickColor.new("Gold")
 	clone:SetAttribute("TeamColor", "Neutral")
-	--clone:SetNetworkOwner(nil)
 
 	clone.Touched:Connect(function (otherPart: BasePart)
 
@@ -48,10 +47,15 @@ function BallManagement.newBall()
 		weld.Part0 = clone
 		weld.Part1 = hand
 		weld.Parent = otherPart.Parent
-		
+
 		-- Change the ball’s color to the player’s team color.
 		local touchedPlayer = game.Players:GetPlayerFromCharacter(otherPart.Parent)
 		clone.BrickColor = touchedPlayer.TeamColor
+
+		-- Give the picking-up player network ownership so their client can throw instantly.
+		if touchedPlayer then
+			clone:SetNetworkOwner(touchedPlayer)
+		end
 
 	end)
 	
